@@ -2,6 +2,9 @@
 
 **Author:** Vaibhav Chaudhary  
 **Affiliation:** Founder & Chief Architect, Qura Technologies, India  
+**Report ID:** `QURA-TR-2026-VAJRA-Q-V0.1.0`  
+**Published:** December 2, 2026  
+**DOI:** [https://doi.org/10.13140/RG.2.2.33874.80328](https://doi.org/10.13140/RG.2.2.33874.80328) (`10.13140/RG.2.2.33874.80328`)  
 **Reference Implementation:** Project VAJRA-Q `v0.1.0` — [https://github.com/Vaibhavchaudhary06/VAJRA-Q](https://github.com/Vaibhavchaudhary06/VAJRA-Q)  
 **Live Public Red-Team Sandbox:** [https://vajra-q-production.up.railway.app](https://vajra-q-production.up.railway.app)  
 **License:** Apache License 2.0  
@@ -429,3 +432,20 @@ Rigorous security engineering requires stating current boundaries transparently:
 6. Bytecode Alliance, *Wasmtime Security Model & Fuel/Memory Resource Limiting*, `wasmtime v30.0.2`, [https://docs.wasmtime.dev/security.html](https://docs.wasmtime.dev/security.html).
 7. Rust Cryptography & PQClean Contributors, *`pqcrypto-dilithium` (`0.5`), `sha3` (`0.10`), and `zeroize` (`1.8`)*, Crates.io Rust Ecosystem.
 8. Project VAJRA-Q Reference Repository (`v0.1.0`), Qura Technologies, [https://github.com/Vaibhavchaudhary06/VAJRA-Q](https://github.com/Vaibhavchaudhary06/VAJRA-Q).
+
+---
+
+## Citation (BibTeX)
+
+```bibtex
+@techreport{chaudhary2026vajraq,
+  author      = {Chaudhary, Vaibhav},
+  title       = {Project VAJRA-Q: Architecting a Memory-Safe, Formally Verified 4-Layer Sovereign Defense Engine Against Post-Quantum and Autonomous AI Threats},
+  institution = {Qura Technologies, India},
+  year        = {2026},
+  month       = {dec},
+  number      = {QURA-TR-2026-VAJRA-Q-V0.1.0},
+  doi         = {10.13140/RG.2.2.33874.80328},
+  url         = {https://doi.org/10.13140/RG.2.2.33874.80328}
+}
+```

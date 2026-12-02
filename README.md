@@ -1,6 +1,10 @@
 # Project VAJRA-Q
 
-**Project VAJRA-Q** is a 4-layer sovereign zero-trust cybersecurity defense engine written in Rust (`unsafe_code = "forbid"`), engineered to protect banking cores, government systems, defense communications, and critical infrastructure against autonomous AI attacks and future quantum adversaries.
+[![CI & Kani Verification](https://github.com/Vaibhavchaudhary06/VAJRA-Q/actions/workflows/ci.yml/badge.svg)](https://github.com/Vaibhavchaudhary06/VAJRA-Q/actions/workflows/ci.yml)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
+[![DOI](https://img.shields.io/badge/DOI-10.13140%2FRG.2.2.33874.80328-00f3ff.svg)](https://doi.org/10.13140/RG.2.2.33874.80328)
+
+**Project VAJRA-Q** is a 4-layer sovereign zero-trust cybersecurity defense engine written in Rust (`unsafe_code = "forbid"`), engineered to protect banking cores, government systems, defense communications, and critical infrastructure against autonomous AI attacks and future quantum adversaries. See the published technical whitepaper ([WHITEPAPER.md](WHITEPAPER.md) / [WHITEPAPER.html](WHITEPAPER.html), Report ID: `QURA-TR-2026-VAJRA-Q-V0.1.0`, DOI: [`10.13140/RG.2.2.33874.80328`](https://doi.org/10.13140/RG.2.2.33874.80328)).
 
 ---
 
@@ -64,3 +68,22 @@ Then open **`http://127.0.0.1:8080`** in your browser to:
    - Rotate ingress ports every few seconds via `MovingTargetScheduler` across clustered nodes sharing a zeroized `cluster_epoch_secret`, diverting unauthorized reconnaissance into `AiLabyrinthEngine` SCADA decoys.
 3. **Sovereign Cloud Infrastructure:**
    - Deploy `vajra-ebpf-common` `#[repr(C)]` packet headers and verdicts on Linux XDP/eBPF ingress hooks (`aya`), offloading unauthenticated traffic at wire speed before payloads ever touch userspace or `vajra-enclave` Wasmtime cells.
+
+---
+
+## Citation
+
+If you use or reference **Project VAJRA-Q** in academic research, security audits, or sovereign architecture designs, please cite:
+
+```bibtex
+@techreport{chaudhary2026vajraq,
+  author      = {Chaudhary, Vaibhav},
+  title       = {Project VAJRA-Q: Architecting a Memory-Safe, Formally Verified 4-Layer Sovereign Defense Engine Against Post-Quantum and Autonomous AI Threats},
+  institution = {Qura Technologies, India},
+  year        = {2026},
+  month       = {dec},
+  number      = {QURA-TR-2026-VAJRA-Q-V0.1.0},
+  doi         = {10.13140/RG.2.2.33874.80328},
+  url         = {https://doi.org/10.13140/RG.2.2.33874.80328}
+}
+```
