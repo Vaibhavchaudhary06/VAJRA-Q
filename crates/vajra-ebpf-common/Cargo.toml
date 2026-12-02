@@ -1,0 +1,11 @@
+[package]
+name = "vajra-ebpf-common"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Project VAJRA-Q Layer 3: Shared no_std types between kernel eBPF programs and userspace"
+
+[lints]
+workspace = true
+
+[dependencies]

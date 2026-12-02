@@ -1,0 +1,16 @@
+[package]
+name = "vajra-ebpf-shield"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Project VAJRA-Q Layer 3: Moving Target Defense & Synthetic AI Labyrinth controller"
+
+[lints]
+workspace = true
+
+[dependencies]
+vajra-ebpf-common = { path = "../vajra-ebpf-common" }
+vajra-core = { path = "../vajra-core" }
+sha3 = "0.10"
+thiserror = "2.0"
+zeroize = { version = "1.8", features = ["derive"] }

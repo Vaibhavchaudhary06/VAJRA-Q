@@ -1,0 +1,16 @@
+[package]
+name = "vajra-silicon"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Project VAJRA-Q Layer 2: Hardware-rooted Silicon Proof-of-Human attestation"
+
+[lints]
+workspace = true
+
+[dependencies]
+vajra-core = { path = "../vajra-core" }
+sha3 = "0.10"
+serde = { version = "1.0", features = ["derive"] }
+thiserror = "2.0"
+zeroize = { version = "1.8", features = ["derive"] }

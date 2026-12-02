@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project VAJRA-Q :: Sovereign 4-Layer Cyber SOC & Red-Team Playground</title>
+  <style>
+    :root {
+      --bg: #050505;
+      --surface: rgba(14, 18, 26, 0.78);
+      --surface-border: rgba(0, 243, 255, 0.22);
+      --cyan: #00f3ff;
+      --cyan-dim: rgba(0, 243, 255, 0.12);
+      --emerald: #00ff9d;
+      --amber: #ffb800;
+      --crimson: #ff3366;
+      --text: #e6f1ff;
+      --muted: #7f8ea3;
+      --mono: "Cascadia Code", "JetBrains Mono", "Fira Code", Consolas, monospace;
+      --sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 15% 15%, rgba(0, 243, 255, 0.08), transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(255, 51, 102, 0.06), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      min-height: 100vh;
+      padding: 24px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 24px;
+      margin-bottom: 24px;
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: 16px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 0 32px rgba(0, 243, 255, 0.08);
+    }
+
+    .brand h1 {
+      font-size: 1.45rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      text-shadow: 0 0 14px rgba(0, 243, 255, 0.4);
+    }
+
+    .brand p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 255, 157, 0.35);
+      background: rgba(0, 255, 157, 0.08);
+      color: var(--emerald);
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+    }
+
+    .pulse-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+      animation: pulse 1.6s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .kpi-label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .kpi-value {
+      font-family: var(--mono);
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--cyan);
+    }
+
+    .kpi-sub {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .progress-track {
+      margin-top: 10px;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--cyan), var(--emerald));
+      transition: width 0.35s ease;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .panel-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--cyan);
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-family: var(--mono);
+    }
+
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(0, 243, 255, 0.25);
+      background: rgba(5, 8, 14, 0.85);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 0.9rem;
+    }
+
+    button {
+      cursor: pointer;
+      border: 1px solid var(--surface-border);
+      border-radius: 10px;
+      padding: 11px 16px;
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: all 0.18s ease;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(135deg, rgba(0, 243, 255, 0.2), rgba(0, 255, 157, 0.16));
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .btn-primary:hover {
+      background: rgba(0, 243, 255, 0.28);
+      box-shadow: 0 0 18px rgba(0, 243, 255, 0.28);
+    }
+
+    .attack-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-attack {
+      background: rgba(255, 51, 102, 0.1);
+      border-color: rgba(255, 51, 102, 0.4);
+      color: #ff7a99;
+      text-align: left;
+    }
+
+    .btn-attack:hover {
+      background: rgba(255, 51, 102, 0.22);
+      box-shadow: 0 0 16px rgba(255, 51, 102, 0.24);
+    }
+
+    .btn-attack small {
+      display: block;
+      font-weight: 400;
+      color: var(--muted);
+      margin-top: 4px;
+      font-size: 0.72rem;
+    }
+
+    pre.console {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 10px;
+      background: rgba(2, 4, 8, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #cfe8ff;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      max-height: 280px;
+      overflow: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .badge-divert {
+      color: var(--amber);
+      background: rgba(255, 184, 0, 0.12);
+      border: 1px solid rgba(255, 184, 0, 0.35);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 0.72rem;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>Project VAJRA-Q // Cyber SOC</h1>
+        <p>4-Layer Sovereign Zero-Trust Engine: ML-DSA (Dilithium5) &middot; Silicon PoH &middot; MTD eBPF Shield &middot; Wasmtime Enclave</p>
+      </div>
+      <div class="status-pill">
+        <span class="pulse-dot"></span>
+        <span id="silicon-badge">PROBING SILICON...</span>
+      </div>
+    </header>
+
+    <section class="kpi-grid">
+      <div class="card">
+        <div class="kpi-label">Active MTD Ephemeral Port</div>
+        <div class="kpi-value" id="kpi-port">-----</div>
+        <div class="kpi-sub">Epoch Window: <span id="kpi-epoch">-</span></div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Next Port Mutation</div>
+        <div class="kpi-value"><span id="kpi-countdown">-</span>s</div>
+        <div class="progress-track">
+          <div class="progress-fill" id="mutation-bar"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Active Quantum Tokens</div>
+        <div class="kpi-value" id="kpi-tokens">0</div>
+        <div class="kpi-sub">Dilithium5 + SHA3-512 Bound</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Enclave Settlements</div>
+        <div class="kpi-value" id="kpi-settlements">0</div>
+        <div class="kpi-sub">Labyrinth Traps: <span id="kpi-traps">0</span></div>
+      </div>
+    </section>
+
+    <section class="main-grid">
+      <div class="card">
+        <div class="panel-title">
+          <span>Layer 1-4 Authorized Execution</span>
+          <span style="font-size:0.72rem;color:var(--emerald)">HUMAN OPERATOR</span>
+        </div>
+        <div class="form-row">
+          <div>
+            <label for="gross-input">GROSS SETTLEMENT</label>
+            <input id="gross-input" type="number" value="10000000" min="1" />
+          </div>
+          <div>
+            <label for="fee-input">FEE (BASIS POINTS)</label>
+            <input id="fee-input" type="number" value="15" min="0" max="10000" />
+          </div>
+        </div>
+        <button class="btn-primary" onclick="runHumanSettlement()">
+          Authorize &amp; Execute Inside Wasmtime Enclave
+        </button>
+        <pre class="console" id="settlement-output">Awaiting human settlement execution...</pre>
+      </div>
+
+      <div class="card">
+        <div class="panel-title">
+          <span>Red-Team AI Attack Simulator</span>
+          <span style="font-size:0.72rem;color:var(--crimson)">ADVERSARIAL PROBE</span>
+        </div>
+        <div class="attack-grid">
+          <button class="btn-attack" onclick="runAiAttack('deepfake_no_liveness')">
+            1. Deepfake / No Liveness
+            <small>Layer 2 Silicon PoH Block</small>
+          </button>
+          <button class="btn-attack" onclick="runAiAttack('quantum_forged_sig')">
+            2. Quantum-Forged Sig
+            <small>Layer 1 Dilithium5 Reject</small>
+          </button>
+          <button class="btn-attack" onclick="runAiAttack('stale_port_replay')">
+            3. Stale MTD Port Replay
+            <small>Layer 3 AI Labyrinth Trap</small>
+          </button>
+          <button class="btn-attack" onclick="runAiAttack('wasm_infinite_loop')">
+            4. WASM Infinite Loop
+            <small>Layer 4 Fuel Exhaustion</small>
+          </button>
+        </div>
+        <pre class="console" id="attack-output">Select an attack vector to test 4-layer containment...</pre>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="panel-title">
+        <span>AI Labyrinth Honeypot Telemetry</span>
+        <span style="font-size:0.72rem;color:var(--muted)">LIVE KERNEL-SHIELD TRAP FEED</span>
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Attacker IPv4</th>
+              <th>Targeted Port</th>
+              <th>Epoch</th>
+              <th>Verdict</th>
+              <th>Depth</th>
+              <th>Synthetic Decoy Preview</th>
+            </tr>
+          </thead>
+          <tbody id="labyrinth-body">
+            <tr>
+              <td colspan="6" style="color:var(--muted)">No adversarial probes trapped yet.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    async function refreshTelemetry() {
+      try {
+        const res = await fetch('/api/telemetry');
+        if (!res.ok) return;
+        const data = await res.json();
+
+        document.getElementById('silicon-badge').textContent = `SILICON: ${data.silicon_platform}`;
+        document.getElementById('kpi-port').textContent = data.ephemeral_port;
+        document.getElementById('kpi-epoch').textContent = data.epoch_window;
+        document.getElementById('kpi-countdown').textContent = data.seconds_until_next_mutation;
+        document.getElementById('kpi-tokens').textContent = data.active_verified_tokens;
+        document.getElementById('kpi-settlements').textContent = data.total_enclave_settlements;
+        document.getElementById('kpi-traps').textContent = data.labyrinth_trap_count;
+
+        const pct = Math.max(5, Math.min(100, (data.seconds_until_next_mutation / data.rotation_interval_secs) * 100));
+        document.getElementById('mutation-bar').style.width = `${pct}%`;
+
+        const tbody = document.getElementById('labyrinth-body');
+        if (!data.labyrinth_logs || data.labyrinth_logs.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="6" style="color:var(--muted)">No adversarial probes trapped yet.</td></tr>';
+        } else {
+          tbody.innerHTML = data.labyrinth_logs.slice().reverse().slice(0, 15).map(ev => `
+            <tr>
+              <td>${ev.source_ip_str}</td>
+              <td>${ev.targeted_port}</td>
+              <td>${ev.epoch_window}</td>
+              <td><span class="badge-divert">${ev.verdict}</span></td>
+              <td>depth=${ev.trap_depth}</td>
+              <td style="max-width:460px;word-break:break-all;">${escapeHtml(ev.decoy_payload_preview)}</td>
+            </tr>
+          `).join('');
+        }
+      } catch (err) {
+        console.error('Telemetry poll failed', err);
+      }
+    }
+
+    async function runHumanSettlement() {
+      const gross = parseInt(document.getElementById('gross-input').value || '10000000', 10);
+      const feeBps = parseInt(document.getElementById('fee-input').value || '15', 10);
+      const out = document.getElementById('settlement-output');
+      out.textContent = 'Executing 4-layer cryptographic & Wasmtime pipeline...';
+      const res = await fetch('/api/simulate/human-settlement', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ gross_amount: gross, fee_bps: feeBps })
+      });
+      const json = await res.json();
+      out.textContent = JSON.stringify(json, null, 2);
+      await refreshTelemetry();
+    }
+
+    async function runAiAttack(mode) {
+      const out = document.getElementById('attack-output');
+      out.textContent = `Launching simulated red-team vector: ${mode}...`;
+      const res = await fetch('/api/simulate/ai-attack', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ mode })
+      });
+      const json = await res.json();
+      out.textContent = JSON.stringify(json, null, 2);
+      await refreshTelemetry();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    refreshTelemetry();
+    setInterval(refreshTelemetry, 1000);
+  </script>
+</body>
+</html>

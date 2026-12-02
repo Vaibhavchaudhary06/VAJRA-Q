@@ -1,0 +1,17 @@
+[package]
+name = "vajra-enclave"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Project VAJRA-Q Layer 4: Fuel-metered, capability-gated Wasmtime isolation cells"
+
+[lints]
+workspace = true
+
+[dependencies]
+vajra-core = { path = "../vajra-core" }
+vajra-silicon = { path = "../vajra-silicon" }
+vajra-ebpf-common = { path = "../vajra-ebpf-common" }
+vajra-ebpf-shield = { path = "../vajra-ebpf-shield" }
+wasmtime = { version = "30", default-features = false, features = ["cranelift", "runtime", "wat"] }
+thiserror = "2.0"

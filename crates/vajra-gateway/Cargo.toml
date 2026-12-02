@@ -1,0 +1,22 @@
+[package]
+name = "vajra-gateway"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Project VAJRA-Q Enterprise Zero-Trust Sidecar API & Interactive Cyber SOC Dashboard"
+
+[lints]
+workspace = true
+
+[dependencies]
+vajra-core = { path = "../vajra-core" }
+vajra-silicon = { path = "../vajra-silicon" }
+vajra-ebpf-common = { path = "../vajra-ebpf-common" }
+vajra-ebpf-shield = { path = "../vajra-ebpf-shield" }
+vajra-enclave = { path = "../vajra-enclave" }
+axum = "0.7"
+tokio = { version = "1", features = ["full"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha3 = "0.10"
+thiserror = "2.0"

@@ -1,0 +1,55 @@
+name: Project VAJRA-Q CI & Formal Verification
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  workspace-check-and-test:
+    name: Workspace Check & Unit/Integration Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust 1.87.0 toolchain
+        uses: dtolnay/rust-toolchain@1.87.0
+
+      - name: Cache Cargo registry and build artifacts
+        uses: Swatinem/rust-cache@v2
+
+      - name: Enforce zero warnings across workspace
+        env:
+          RUSTFLAGS: "-D warnings"
+        run: cargo check --workspace --locked
+
+      - name: Run full workspace test suite
+        run: cargo test --workspace --locked
+
+  kani-formal-verification:
+    name: Kani Formal Verification (vajra-core)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust 1.87.0 toolchain
+        uses: dtolnay/rust-toolchain@1.87.0
+
+      - name: Cache Cargo registry and build artifacts
+        uses: Swatinem/rust-cache@v2
+
+      - name: Install Kani Rust Verifier
+        run: |
+          cargo install --locked kani-verifier
+          cargo kani setup
+
+      - name: Run Kani proofs on vajra-core
+        run: cargo kani -p vajra-core
