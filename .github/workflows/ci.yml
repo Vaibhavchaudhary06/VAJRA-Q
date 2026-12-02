@@ -40,8 +40,8 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install Rust 1.87.0 toolchain
-        uses: dtolnay/rust-toolchain@1.87.0
+      - name: Install latest stable Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
 
       - name: Cache Cargo registry and build artifacts
         uses: Swatinem/rust-cache@v2
